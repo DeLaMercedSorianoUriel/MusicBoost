@@ -558,9 +558,13 @@ Las contribuciones son bienvenidas. Puedes:
 ## Agradecimientos
 
 - **Web Audio API**: Por hacer posible el audio en el navegador
-- **MDN Web Docs**: Por la excelente documentación
 - **Comunidad de desarrolladores**: Por compartir conocimiento
-
+- **Profesores de guitarra que he tenido**: Por tanto apoyo aunque lo haya dejado un tiempo
+- **A mis ganas de hacer algo por mí**: Porque entre pensarlo y ejecutarlo es un paso grande
+- **A Claude**: Por el diseño de la interfaz y completar los cálculos, grande
+- **A mis amigos y gran amor**: Por revisar y dar su crítiva aparte de apoyarme con correciones jaja, los TQM
+- **A Isabel y Carlos**: Por siempre estar para mí, los quiero como no tienen idea y los extraño cada día <3
+- **A mi familia**: Por llevarme a clases, conseguirme todo lo que necesitaba y por ellos tener lo que tengo ahora, los quiero
 ---
 
 ## Contacto y Soporte
@@ -572,5 +576,3 @@ Para preguntas, sugerencias o reportar problemas:
 - Consulta los comentarios en el código
 
 ---
-
-**Desarrollado con Web Audio API**
