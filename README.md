@@ -130,11 +130,7 @@ Este proyecto es una **pedalera virtual completa** que permite procesar audio en
 
 ## Instalación y Ejecución
 
-Es un sitio estático (HTML + CSS + JS), sin backend. Para publicarlo en Hostinger:
-
-1. Sube el contenido de esta carpeta (incluyendo `modules/` y `presets/`) a `public_html`.
-2. `index.html` queda en la raíz del dominio.
-3. Activa HTTPS (SSL) en el dominio.
+Es un sitio estático (HTML + CSS + JS), sin backend. Para subir en servidor, puede ser local con node.js.
 
 ### Importante
 
