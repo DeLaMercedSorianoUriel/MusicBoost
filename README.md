@@ -1,6 +1,7 @@
 # Pedalera Virtual con Web Audio API
 
-Una pedalera de efectos de audio profesional en tiempo real construida completamente con JavaScript y Web Audio API. Procesa audio de guitarra, voz o cualquier fuente de entrada con efectos de calidad profesional, sin necesidad de plugins externos.
+Una pedalera de efectos de audio profesional en tiempo real construida completamente con JavaScript y Web Audio API. Procesa audio de guitarra, voz o cualquier fuente de entrada sin necesidad de plugins externos, esta es una prueba beta la cual servirá para dar a conocer el proyecto.
+
 
 ---
 
