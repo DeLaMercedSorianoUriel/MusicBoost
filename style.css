@@ -85,23 +85,15 @@ body {
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 600;
-    transition: color 0.2s ease;
+    padding: 6px 16px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .main-nav a:hover {
     color: #fff;
-}
-
-.main-nav a.nav-cta {
-    background: var(--record);
-    color: #fff;
-    padding: 6px 16px;
-    border-radius: 6px;
-}
-
-.main-nav a.nav-cta:hover {
-    background: #a83226;
-    color: #fff;
+    border-color: #e53935;
 }
 
 /* ---------- Hero ---------- */
@@ -462,7 +454,112 @@ main {
 .site-footer {
     background: var(--header-bg);
     color: #8b8c93;
-    text-align: center;
-    padding: 24px;
+    padding: 48px 24px 20px;
     font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.footer-cols {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.footer-logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #8d8f96;
+    margin-bottom: 10px;
+}
+
+.footer-logo span {
+    color: #e0a526;
+}
+
+.footer-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 10px;
+    border: 1px solid #3a3b40;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: #b8b9bf;
+}
+
+.footer-col h3 {
+    color: #e6e6ea;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+}
+
+.footer-links li {
+    margin-bottom: 6px;
+}
+
+.footer-links a {
+    color: #b8b9bf;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #e0a526;
+}
+
+.footer-note {
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 14px;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #2c2c30;
+    border-radius: 50%;
+    color: #b8b9bf;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-social a:hover {
+    color: #fff;
+    border-color: #e0a526;
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 36px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid #26262a;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 760px) {
+    .footer-cols {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+    }
 }
