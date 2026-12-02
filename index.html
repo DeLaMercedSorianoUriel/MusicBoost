@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedalera Virtual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-bar">
+            <div class="brand">
+                <span class="brand-mark">MUSIC</span><span class="brand-accent">BOOST</span>
+            </div>
+            <div class="header-meta">
+                <span class="tech-badge">
+                    <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-8 4 16 3-12 2 6h6"/></svg>
+                    Web Audio API
+                </span>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="#panel">Panel de Control</a>
+            <a href="#pedales">Cadena de Efectos</a>
+            <a href="#grabacion" class="nav-cta">Grabación</a>
+            <a href="instructivo.html">Ayuda</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Music Boost</h1>
+            <p>Pedalera virtual de libre uso, gracias por considerar esta página, espero sea del agrado, dudas o sugerencias.</p>
+        </div>
+        <div class="hero-scroll">
+            <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+    </section>
+
+    <main>
+        <section id="panel" class="control-panel">
+            <p class="section-kicker">Paso 1</p>
+            <h2 class="section-title">Panel de Control</h2>
+
+            <div class="control-buttons">
+                <button id="startButton" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    <span>Verificar Dispositivos</span>
+                </button>
+
+                <div id="deviceSelectorContainer" class="device-selector" style="display: none;">
+                    <label for="deviceSelect">Dispositivo de entrada</label>
+                    <select id="deviceSelect"></select>
+                    <button id="confirmDeviceButton" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Usar este dispositivo</span>
+                    </button>
+                </div>
+
+                <button id="recordButton" class="btn btn-record" disabled>
+                    <svg viewBox="0 0 24 24" class="icon" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+                    <span>Grabar</span>
+                </button>
+                <button id="stopRecordButton" class="btn btn-stop" disabled>
+                    <svg viewBox="0 0 24 24" class="icon" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                    <span>Detener Grabación</span>
+                </button>
+            </div>
+            <p id="latencyInfo" class="latency-info"></p>
+
+            <div class="preset-buttons">
+                <button id="exportPresetButton" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Exportar Configuración (CSV)</span>
+                </button>
+                <button id="importPresetButton" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Importar Configuración (CSV)</span>
+                </button>
+                <input type="file" id="importPresetInput" accept=".csv" style="display: none;">
+            </div>
+        </section>
+
+        <section id="pedales" class="pedalboard-section">
+            <p class="section-kicker">Paso 2</p>
+            <h2 class="section-title">Cadena de Efectos</h2>
+
+            <div class="pedalboard">
+
+                <!-- Pedal 1: Compresor -->
+                <article class="pedal" id="compressor-pedal" style="--accent:#d4a017;">
+                    <div class="pedal-header">
+                        <span class="pedal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 7 12 10 20 14 4 17 12 22 12"/></svg>
+                        </span>
+                        <h3>Compresor</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="comp-toggle">
+                            <span class="switch-track"><span class="switch-thumb"></span></span>
+                        </label>
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Threshold</span><span class="value" id="comp-threshold-value">-24</span></div>
+                        <input type="range" id="comp-threshold" min="-100" max="0" value="-24" step="1">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Ratio</span><span class="value" id="comp-ratio-value">12</span></div>
+                        <input type="range" id="comp-ratio" min="1" max="20" value="12" step="1">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Attack</span><span class="value" id="comp-attack-value">0.003</span></div>
+                        <input type="range" id="comp-attack" min="0" max="1" value="0.003" step="0.001">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Release</span><span class="value" id="comp-release-value">0.25</span></div>
+                        <input type="range" id="comp-release" min="0" max="1" value="0.25" step="0.01">
+                    </div>
+                </article>
+
+                <!-- Pedal 2: Overdrive -->
+                <article class="pedal" id="overdrive-pedal" style="--accent:#c8722c;">
+                    <div class="pedal-header">
+                        <span class="pedal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3-2 4-2 7a2 2 0 0 0 4 0c0-1-.5-2-.5-2 2 1 3 3 3 5a6.5 6.5 0 0 1-13 0c0-4 3-5 3-8 0-1.5-1-3-1-3 2 0 4 1 6.5 1z"/></svg>
+                        </span>
+                        <h3>Overdrive</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="od-toggle">
+                            <span class="switch-track"><span class="switch-thumb"></span></span>
+                        </label>
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Drive</span><span class="value" id="od-drive-value">30</span></div>
+                        <input type="range" id="od-drive" min="1" max="100" value="30">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Tono</span><span class="value" id="od-tone-value">0</span></div>
+                        <input type="range" id="od-tone" min="-15" max="15" value="0" step="1">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Nivel</span><span class="value" id="od-level-value">1.00</span></div>
+                        <input type="range" id="od-level" min="0" max="2" value="1" step="0.05">
+                    </div>
+                </article>
+
+                <!-- Pedal 3: Distorsión -->
+                <article class="pedal" id="distortion-pedal" style="--accent:#c0392b;">
+                    <div class="pedal-header">
+                        <span class="pedal-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"/></svg>
+                        </span>
+                        <h3>Distorsión</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="dist-toggle">
+                            <span class="switch-track"><span class="switch-thumb"></span></span>
+                        </label>
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Drive</span><span class="value" id="dist-amount-value">50</span></div>
+                        <input type="range" id="dist-amount" min="1" max="100" value="50">
+                    </div>
+                </article>
+
+                <!-- Pedal 4: Ecualizador -->
+                <article class="pedal" id="eq-pedal" style="--accent:#2f6fa8;">
+                    <div class="pedal-header">
+                        <span class="pedal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                        </span>
+                        <h3>Ecualizador</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="eq-toggle">
+                            <span class="switch-track"><span class="switch-thumb"></span></span>
+                        </label>
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Graves</span><span class="value" id="eq-bass-value">0</span></div>
+                        <input type="range" id="eq-bass" min="-15" max="15" value="0" step="1">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Medios</span><span class="value" id="eq-mid-value">0</span></div>
+                        <input type="range" id="eq-mid" min="-15" max="15" value="0" step="1">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Agudos</span><span class="value" id="eq-treble-value">0</span></div>
+                        <input type="range" id="eq-treble" min="-15" max="15" value="0" step="1">
+                    </div>
+                </article>
+
+                <!-- Pedal 5: Chorus -->
+                <article class="pedal" id="chorus-pedal" style="--accent:#7c5ba6;">
+                    <div class="pedal-header">
+                        <span class="pedal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </span>
+                        <h3>Chorus</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="chorus-toggle">
+                            <span class="switch-track"><span class="switch-thumb"></span></span>
+                        </label>
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Velocidad (LFO)</span><span class="value" id="chorus-rate-value">1.5</span></div>
+                        <input type="range" id="chorus-rate" min="0.1" max="10" value="1.5" step="0.1">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Profundidad</span><span class="value" id="chorus-depth-value">0.0050</span></div>
+                        <input type="range" id="chorus-depth" min="0" max="0.01" value="0.005" step="0.0001">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Mix</span><span class="value" id="chorus-mix-value">0.50</span></div>
+                        <input type="range" id="chorus-mix" min="0" max="1" value="0.5" step="0.01">
+                    </div>
+                </article>
+
+                <!-- Pedal 6: Delay -->
+                <article class="pedal" id="delay-pedal" style="--accent:#1a8fa3;">
+                    <div class="pedal-header">
+                        <span class="pedal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        </span>
+                        <h3>Delay</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="delay-toggle">
+                            <span class="switch-track"><span class="switch-thumb"></span></span>
+                        </label>
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Tiempo</span><span class="value" id="delay-time-value">0.50</span></div>
+                        <input type="range" id="delay-time" min="0" max="1" value="0.5" step="0.01">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Feedback</span><span class="value" id="delay-feedback-value">0.40</span></div>
+                        <input type="range" id="delay-feedback" min="0" max="0.9" value="0.4" step="0.01">
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Mix</span><span class="value" id="delay-mix-value">0.50</span></div>
+                        <input type="range" id="delay-mix" min="0" max="1" value="0.5" step="0.01">
+                    </div>
+                </article>
+
+                <!-- Pedal 7: Reverb -->
+                <article class="pedal" id="reverb-pedal" style="--accent:#1a9c7a;">
+                    <div class="pedal-header">
+                        <span class="pedal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 16 0"/><path d="M7.5 11a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="11" r="1" fill="currentColor"/><line x1="12" y1="19" x2="12" y2="12"/></svg>
+                        </span>
+                        <h3>Reverb</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="reverb-toggle">
+                            <span class="switch-track"><span class="switch-thumb"></span></span>
+                        </label>
+                    </div>
+                    <div class="param">
+                        <div class="param-label"><span>Mix</span><span class="value" id="reverb-mix-value">0.30</span></div>
+                        <input type="range" id="reverb-mix" min="0" max="1" value="0.3" step="0.01">
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="grabacion" class="info-strip">
+            <p class="section-kicker">Paso 3</p>
+            <h2 class="section-title">Grabación</h2>
+            <p>Una vez activado el audio, usa los controles del panel superior para grabar la señal procesada con todos los efectos aplicados. Al detener la grabación, el archivo se descarga automáticamente en formato WebM.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Pedalera Virtual &mdash; Construida con Web Audio API. Uso educativo y libre.</p>
+    </footer>
+
+    <script src="modules/vendor/lame.min.js"></script>
+    <script src="main.js" type="module"></script>
+</body>
+</html>

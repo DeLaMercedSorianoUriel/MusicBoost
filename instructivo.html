@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instructivo de Uso - Music Boost</title>
+<style>
+:root{--bg:#f2f3f5;--ink:#1a1a1e;--soft:#55575e;--dark:#0d0d0f;--dark2:#17171b;--card:#fff;--line:#dcdde1;--primary:#1f8a5c;--tint:#e6f3ed}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.icon{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--dark);color:#fff}
+.bar{max-width:1000px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;letter-spacing:.12em}.brand span{color:var(--primary)}
+.back{color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center;font-size:.9rem}
+.back:hover{color:var(--primary)}
+.hero{background:var(--dark2);color:#fff;text-align:center;padding:48px 24px}
+.hero h1{font-size:2rem}.hero p{color:#b8bac0;margin-top:8px}
+.layout{max-width:1000px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:210px 1fr;gap:32px}
+nav.toc{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav.toc a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:.92rem}
+nav.toc a:hover{background:var(--tint);color:var(--primary)}
+section{margin-bottom:40px;scroll-margin-top:16px}
+h2{display:flex;gap:10px;align-items:center;font-size:1.5rem;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--primary)}
+h2 .icon{color:var(--primary)}
+h3{font-size:1.1rem;margin:20px 0 8px}
+p{margin-bottom:10px}
+ul,ol{margin:0 0 12px 22px}li{margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.card h3{margin-top:0;display:flex;gap:10px;align-items:center}
+.card h3 .icon{color:var(--primary)}
+.num{background:var(--primary);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+.what{color:var(--soft);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:600}
+.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);font-weight:700;margin:12px 0 4px}
+.note{display:flex;gap:10px;background:var(--tint);border-left:4px solid var(--primary);padding:12px 14px;border-radius:6px;margin-bottom:12px}
+.note .icon{color:var(--primary);margin-top:3px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+.chain span{background:var(--dark);color:#fff;padding:5px 10px;border-radius:14px}
+.chain .icon{color:var(--soft);width:1em;height:1em}
+.preset{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.preset .card{margin:0}.preset h3{font-size:1rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center}
+summary .icon{color:var(--primary)}
+details ul{margin-top:8px}
+code{background:#e9eaed;padding:1px 6px;border-radius:4px;font-size:.9em}
+a{color:var(--primary)}
+footer{text-align:center;color:var(--soft);padding:24px;border-top:1px solid var(--line)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav.toc{position:static;flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-8 4 16 3-12 2 6h6"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <div class="brand">MUSIC<span>BOOST</span></div>
+    <a class="back" href="index.html"><svg class="icon"><use href="#i-back"/></svg>Volver a la pedalera</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Instructivo de Uso</h1>
+  <p>Guía paso a paso para usar la Pedalera Virtual con Web Audio API</p>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice">
+    <a href="#inicio"><svg class="icon"><use href="#i-bolt"/></svg>Inicio rápido</a>
+    <a href="#config"><svg class="icon"><use href="#i-gear"/></svg>Configuración</a>
+    <a href="#efectos"><svg class="icon"><use href="#i-sliders"/></svg>Efectos</a>
+    <a href="#orden"><svg class="icon"><use href="#i-wave"/></svg>Orden de efectos</a>
+    <a href="#grabacion"><svg class="icon"><use href="#i-rec"/></svg>Grabación</a>
+    <a href="#trucos"><svg class="icon"><use href="#i-bulb"/></svg>Consejos y trucos</a>
+    <a href="#problemas"><svg class="icon"><use href="#i-wrench"/></svg>Solución de problemas</a>
+    <a href="#faq"><svg class="icon"><use href="#i-help"/></svg>Preguntas frecuentes</a>
+    <a href="#recursos"><svg class="icon"><use href="#i-link"/></svg>Recursos</a>
+  </nav>
+
+  <main>
+    <section id="inicio">
+      <h2><svg class="icon"><use href="#i-bolt"/></svg>Inicio rápido</h2>
+
+      <div class="card">
+        <h3><span class="num">1</span>Abrir la aplicación</h3>
+        <ol>
+          <li>Abre tu navegador (Chrome o Firefox).</li>
+          <li>Navega a la dirección donde está publicada la pedalera.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>Conectar tu instrumento</h3>
+        <ul>
+          <li><strong>Micrófono integrado:</strong> no necesitas configuración.</li>
+          <li><strong>Interfaz de audio:</strong> conecta tu guitarra a la interfaz USB.</li>
+          <li><strong>Cable directo:</strong> conecta al puerto de micrófono (3.5 mm).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span>Elegir el dispositivo de entrada</h3>
+        <ol>
+          <li>Haz clic en <strong>Verificar Dispositivos</strong>.</li>
+          <li>Permite el acceso al micrófono en el aviso del navegador.</li>
+          <li>Si solo hay un dispositivo disponible, el audio se activa automáticamente.</li>
+          <li>Si hay más de uno, aparece un menú desplegable: elige el dispositivo y haz clic en <strong>Usar este dispositivo</strong>.</li>
+          <li>El botón cambiará a "Audio Activado". Ya puedes usar los efectos.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="config">
+      <h2><svg class="icon"><use href="#i-gear"/></svg>Configuración inicial</h2>
+      <div class="card">
+        <h3><svg class="icon"><use href="#i-sliders"/></svg>Ajustar el volumen</h3>
+        <ul>
+          <li>Ajusta el volumen de entrada en tu sistema operativo.</li>
+          <li>Si usas interfaz de audio, ajusta la ganancia en el hardware.</li>
+          <li>Usa el compresor para nivelar la señal.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><svg class="icon"><use href="#i-headphones"/></svg>Evitar retroalimentación</h3>
+        <ul>
+          <li><strong>Usa auriculares</strong> (la solución más efectiva).</li>
+          <li>Aleja el micrófono de los altavoces.</li>
+          <li>Reduce el volumen de salida.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="efectos">
+      <h2><svg class="icon"><use href="#i-sliders"/></svg>Uso de los efectos</h2>
+
+      <div class="card">
+        <h3><span class="num">1</span>Compresor</h3>
+        <p class="what">Nivela el volumen y añade sustain.</p>
+        <table>
+          <tr><th>Control</th><th>Rango</th><th>Descripción</th></tr>
+          <tr><td>Threshold</td><td>-100 a 0</td><td>Nivel donde comienza la compresión (-24 recomendado)</td></tr>
+          <tr><td>Ratio</td><td>1 a 20</td><td>Intensidad de compresión (12 = moderado)</td></tr>
+          <tr><td>Attack</td><td>0 a 1 s</td><td>Rapidez de respuesta (0.003 = rápido)</td></tr>
+          <tr><td>Release</td><td>0 a 1 s</td><td>Tiempo de liberación (0.25 = estándar)</td></tr>
+        </table>
+        <p class="label">Configuraciones recomendadas</p>
+        <ul>
+          <li>Guitarra limpia: Threshold -30, Ratio 4, Attack 0.01, Release 0.3</li>
+          <li>Rock: Threshold -24, Ratio 8, Attack 0.003, Release 0.25</li>
+          <li>Solista: Threshold -20, Ratio 12, Attack 0.005, Release 0.4</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="num">2</span>Overdrive</h3>
+        <p class="what">Añade saturación suave, sin llegar a una distorsión agresiva.</p>
+        <table>
+          <tr><th>Control</th><th>Rango</th><th>Descripción</th></tr>
+          <tr><td>Drive</td><td>1 a 100</td><td>Cantidad de saturación</td></tr>
+          <tr><td>Tono</td><td>-15 a 15 dB</td><td>Brillo del efecto</td></tr>
+          <tr><td>Nivel</td><td>0 a 2</td><td>Ganancia de salida</td></tr>
+        </table>
+        <p class="label">Configuraciones recomendadas</p>
+        <ul>
+          <li>Realce sutil (líneas melódicas): Drive 30-35, Tono +2 a +4, Nivel 1</li>
+          <li>Blues: Drive 40-50, Tono 0, Nivel 1</li>
+          <li>Crunch moderado: Drive 55-65, Tono +3, Nivel 1.1</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="num">3</span>Distorsión</h3>
+        <p class="what">Añade saturación dura y "crunch".</p>
+        <table>
+          <tr><th>Control</th><th>Rango</th><th>Descripción</th></tr>
+          <tr><td>Drive</td><td>1 a 100</td><td>Cantidad de distorsión</td></tr>
+        </table>
+        <p class="label">Configuraciones recomendadas</p>
+        <ul>
+          <li>Blues / overdrive pesado: 25-35</li>
+          <li>Rock clásico: 45-55</li>
+          <li>Metal: 70-85</li>
+          <li>Fuzz extremo: 90-100</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="num">4</span>Ecualizador</h3>
+        <p class="what">Da forma al tono realzando o atenuando graves, medios y agudos.</p>
+        <table>
+          <tr><th>Control</th><th>Rango</th><th>Descripción</th></tr>
+          <tr><td>Graves</td><td>-15 a 15 dB</td><td>Cuerpo y peso de la señal</td></tr>
+          <tr><td>Medios</td><td>-15 a 15 dB</td><td>Presencia y definición</td></tr>
+          <tr><td>Agudos</td><td>-15 a 15 dB</td><td>Brillo y claridad</td></tr>
+        </table>
+        <p class="label">Configuraciones recomendadas</p>
+        <ul>
+          <li>Realzar una línea melódica sobre teclados/bajo: Graves -3 a -5, Medios +2 a +3, Agudos +3 a +4</li>
+          <li>Sonido más cálido: Graves +3, Medios 0, Agudos -2</li>
+          <li>Plano (sin cambios): todo en 0</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="num">5</span>Chorus</h3>
+        <p class="what">Duplica el sonido con modulación.</p>
+        <table>
+          <tr><th>Control</th><th>Rango</th><th>Descripción</th></tr>
+          <tr><td>Velocidad</td><td>0.1 a 10 Hz</td><td>Rapidez de modulación (1.5 = estándar)</td></tr>
+          <tr><td>Profundidad</td><td>0 a 0.01</td><td>Intensidad (0.005 = medio)</td></tr>
+          <tr><td>Mix</td><td>0 a 1</td><td>Balance seco/húmedo (0.5 = 50/50)</td></tr>
+        </table>
+        <p class="label">Configuraciones recomendadas</p>
+        <ul>
+          <li>Sutil: Velocidad 1.5, Profundidad 0.003, Mix 0.3</li>
+          <li>Estándar: Velocidad 2.0, Profundidad 0.005, Mix 0.5</li>
+          <li>Intenso: Velocidad 4.0, Profundidad 0.008, Mix 0.7</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="num">6</span>Delay</h3>
+        <p class="what">Crea ecos y repeticiones.</p>
+        <table>
+          <tr><th>Control</th><th>Rango</th><th>Descripción</th></tr>
+          <tr><td>Tiempo</td><td>0 a 1 s</td><td>Tiempo entre ecos (0.5 = medio)</td></tr>
+          <tr><td>Feedback</td><td>0 a 0.9</td><td>Número de repeticiones (0.4 = moderado)</td></tr>
+          <tr><td>Mix</td><td>0 a 1</td><td>Balance seco/húmedo (0.4 = balanceado)</td></tr>
+        </table>
+        <p class="label">Configuraciones recomendadas</p>
+        <ul>
+          <li>Slapback: Tiempo 0.12, Feedback 0.1, Mix 0.3</li>
+          <li>Estándar: Tiempo 0.5, Feedback 0.4, Mix 0.4</li>
+          <li>Ambiental: Tiempo 0.75, Feedback 0.6, Mix 0.5</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="num">7</span>Reverb</h3>
+        <p class="what">Simula espacios y añade profundidad.</p>
+        <table>
+          <tr><th>Control</th><th>Rango</th><th>Descripción</th></tr>
+          <tr><td>Mix</td><td>0 a 1</td><td>Cantidad de reverberación (0.3 = estándar)</td></tr>
+        </table>
+        <p class="label">Configuraciones recomendadas</p>
+        <ul>
+          <li>Sutil: 0.15-0.25</li>
+          <li>Estándar: 0.3-0.4</li>
+          <li>Ambiental: 0.5-0.7</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="orden">
+      <h2><svg class="icon"><use href="#i-wave"/></svg>Orden de los efectos</h2>
+      <p>La cadena está optimizada en este orden:</p>
+      <div class="card">
+        <div class="chain">
+          <span>Micrófono</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Compresor</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Overdrive</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Distorsión</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Ecualizador</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Chorus</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Delay</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Reverb</span><svg class="icon"><use href="#i-arrow"/></svg>
+          <span>Salida</span>
+        </div>
+      </div>
+      <h3>¿Por qué este orden?</h3>
+      <ol>
+        <li><strong>Compresor primero:</strong> nivela antes de procesar.</li>
+        <li><strong>Overdrive y distorsión:</strong> trabajan con señal controlada.</li>
+        <li><strong>Ecualizador:</strong> da forma al tono ya saturado.</li>
+        <li><strong>Chorus:</strong> enriquece el sonido resultante.</li>
+        <li><strong>Delay:</strong> las repeticiones se procesan con reverb.</li>
+        <li><strong>Reverb al final:</strong> añade espacio a toda la cadena.</li>
+      </ol>
+    </section>
+
+    <section id="grabacion">
+      <h2><svg class="icon"><use href="#i-rec"/></svg>Sistema de grabación</h2>
+      <div class="card">
+        <h3>Cómo grabar</h3>
+        <ol>
+          <li>Configura tus efectos y prueba el sonido.</li>
+          <li>Haz clic en <strong>Grabar</strong> (el botón parpadeará).</li>
+          <li>Toca tu música.</li>
+          <li>Haz clic en <strong>Detener Grabación</strong>.</li>
+          <li>El archivo se descargará automáticamente como <code>.webm</code>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Reproducir la grabación</h3>
+        <ul>
+          <li>Abre el archivo con VLC, Windows Media Player o cualquier reproductor.</li>
+          <li>Conviértelo a MP3 con un conversor en línea si lo necesitas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="trucos">
+      <h2><svg class="icon"><use href="#i-bulb"/></svg>Consejos y trucos</h2>
+      <div class="preset">
+        <div class="card"><h3>Rock clásico</h3><p>Compresor ON, Overdrive OFF, Distorsión ON (50), Ecualizador OFF, Chorus OFF, Delay ON (0.4 s), Reverb ON (0.2).</p></div>
+        <div class="card"><h3>Metal</h3><p>Compresor ON, Overdrive OFF, Distorsión ON (80), Ecualizador ON (Medios +2), Chorus OFF, Delay ON (0.25 s), Reverb ON (0.15).</p></div>
+        <div class="card"><h3>Blues / Jazz</h3><p>Compresor ON, Overdrive ON (35), Distorsión OFF, Ecualizador OFF, Chorus ON, Delay ON (0.5 s), Reverb ON (0.3).</p></div>
+        <div class="card"><h3>Línea melódica sobre teclados</h3><p>Pop-rock alternativo. Compresor ON, Overdrive ON (30-35, Tono +3), Distorsión OFF, Ecualizador ON (Graves -4, Medios +2, Agudos +3), Chorus opcional muy sutil, Delay ON (0.3-0.4 s, Mix 0.15-0.2), Reverb ON (0.2-0.25).</p></div>
+        <div class="card"><h3>Ambient</h3><p>Compresor ON, Overdrive OFF, Distorsión OFF, Ecualizador OFF, Chorus ON, Delay ON (0.75 s), Reverb ON (0.7).</p></div>
+      </div>
+    </section>
+
+    <section id="problemas">
+      <h2><svg class="icon"><use href="#i-wrench"/></svg>Solución de problemas</h2>
+      <details><summary><svg class="icon"><use href="#i-chev"/></svg>No aparece ningún dispositivo al verificar</summary>
+        <ul><li>Verifica que tu sistema operativo detecte el micrófono o interfaz de audio.</li><li>Revisa los permisos de micrófono del navegador (candado en la barra de direcciones).</li><li>Prueba conectar el dispositivo antes de recargar la página.</li></ul></details>
+      <details><summary><svg class="icon"><use href="#i-chev"/></svg>No escucho audio</summary>
+        <ul><li>Verifica que permitiste el acceso al micrófono.</li><li>Revisa el volumen del sistema.</li><li>Prueba con auriculares.</li><li>Recarga la página e intenta de nuevo.</li></ul></details>
+      <details><summary><svg class="icon"><use href="#i-chev"/></svg>Hay mucha latencia</summary>
+        <ul><li>Cierra otras aplicaciones.</li><li>Usa Chrome o Edge.</li><li>Conecta auriculares directamente (no Bluetooth).</li></ul></details>
+      <details><summary><svg class="icon"><use href="#i-chev"/></svg>El audio se corta</summary>
+        <ul><li>Reduce el número de efectos activos.</li><li>Cierra pestañas del navegador.</li><li>Verifica tu conexión a internet (si usas servidor remoto).</li></ul></details>
+      <details><summary><svg class="icon"><use href="#i-chev"/></svg>No puedo grabar</summary>
+        <ul><li>Safari no soporta grabación (usa Chrome o Firefox).</li><li>Verifica que iniciaste el audio primero.</li><li>Asegúrate de tener espacio en disco.</li></ul></details>
+      <details><summary><svg class="icon"><use href="#i-chev"/></svg>Hay retroalimentación (pitido)</summary>
+        <ul><li><strong>Usa auriculares</strong> (mejor solución).</li><li>Aleja el micrófono de los altavoces.</li><li>Reduce el volumen de salida.</li></ul></details>
+    </section>
+
+    <section id="faq">
+      <h2><svg class="icon"><use href="#i-help"/></svg>Preguntas frecuentes</h2>
+      <div class="card"><h3>¿Funciona sin internet?</h3><p>Sí, una vez cargada la página, funciona sin conexión.</p></div>
+      <div class="card"><h3>¿Puedo usar bajo o voz?</h3><p>Sí, funciona con cualquier fuente de audio.</p></div>
+      <div class="card"><h3>¿Los efectos se graban?</h3><p>Sí, la grabación incluye todos los efectos activos.</p></div>
+      <div class="card"><h3>¿Qué navegador es mejor?</h3><p>Chrome o Edge (basados en Chromium) son los más recomendados.</p></div>
+      <div class="card"><h3>¿Funciona en móvil?</h3><p>Se recomienda usar escritorio. Debido al proceso de grabación y los efectos que pasan a través del dispositivo. </p></div>
+      <div class="card"><h3>¿Puedo añadir más efectos?</h3><p>Sí, el código es modular. Revisa README.md para instrucciones.</p></div>
+      <div class="card"><h3>¿Qué pasa si tengo varios micrófonos conectados?</h3><p>Al hacer clic en "Verificar Dispositivos" se listan todos y debes elegir uno antes de que se active el audio.</p></div>
+    </section>
+
+    <section id="recursos">
+      <h2><svg class="icon"><use href="#i-link"/></svg>Recursos adicionales</h2>
+      <ul>
+        <li><strong>README.md:</strong> documentación técnica completa.</li>
+        <li><strong>Código fuente:</strong> revisa <code>/modules</code> para entender cada efecto.</li>
+        <li><strong>Web Audio API:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">MDN Web Docs</a></li>
+      </ul>
+      <div class="note"><svg class="icon"><use href="#i-info"/></svg><span>Para soporte técnico, consulta README.md o revisa el código fuente.</span></div>
+    </section>
+  </main>
+</div>
+
+<footer>Pedalera Virtual</footer>
+</body>
+</html>
